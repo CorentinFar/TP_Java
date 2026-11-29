@@ -1,5 +1,8 @@
 package engins;
 
-public interface CapacitePrelevement {
+import monde.Zone;
 
+public interface CapacitePrelevement {
+	Echantillon prelever(Zone zone);
 }
+

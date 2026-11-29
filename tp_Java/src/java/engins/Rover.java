@@ -46,6 +46,6 @@ public class Rover extends Engin implements Deplacement, CapacitePrelevement {
         zone.marquerExplore(TypeEngin.ROVER);
         zone.enregistrerEchantillon(resultat);
 
- 	return resultat; */
+ 	return resultat;
     }
 } 
