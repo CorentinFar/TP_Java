@@ -24,7 +24,7 @@ public Carte(int largeur, int hauteur, List<Zone> zones) {
 
     this.largeur = largeur;
     this.hauteur = hauteur;
-    this.zones = new ArrayList<>(zones); // ArrayList ?
+    this.zones = new ArrayList<>(zones); 
 
     for (int index = 0; index < this.zones.size(); index++) {
         Zone zone = Objects.requireNonNull(this.zones.get(index),"Une zone ne peut pas être nulle.");

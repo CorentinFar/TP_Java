@@ -6,3 +6,4 @@ public interface CapaciteCartographie {
 	void cartographier(Zone zone);
 }
 
+ 

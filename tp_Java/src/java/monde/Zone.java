@@ -53,36 +53,22 @@ public class Zone {
         return interetScientifique;
     }
 
-    public Echantillon getEchantillon() {
+    public synchronized  Echantillon getEchantillon() {
         return echantillon;
     }
 
-    public boolean estExplorable(TypeEngin typeEngin) {
+    public synchronized  boolean estExplorable(TypeEngin typeEngin) {
         Objects.requireNonNull(typeEngin);
 
         return !typesEnginsAyantExplore.contains(typeEngin);
     }
 
-    public synchronized void marquerExplore(TypeEngin typeEngin) {
-        Objects.requireNonNull(typeEngin);
+    public synchronized void enregistrerPrelevement(Echantillon echantillon) {
+        Objects.requireNonNull(echantillon, "L'échantillon est obligatoire.");
 
-        if (!estExplorable(typeEngin)) {
+        if (typesEnginsAyantExplore.contains(TypeEngin.ROVER)) {
             throw new IllegalStateException(
-                "Cette zone a déjà été explorée par un engin de ce type."
-            );
-        }
-
-        typesEnginsAyantExplore.add(typeEngin);
-    }
-
-    public boolean estCartographiee() {
-        return typesEnginsAyantExplore.contains(TypeEngin.DRONE);
-    }
-
-    void enregistrerEchantillon(Echantillon echantillon) {
-        if (!typesEnginsAyantExplore.contains(TypeEngin.ROVER)) {
-            throw new IllegalStateException(
-                "La zone doit d'abord être explorée par un rover."
+                "Cette zone a déjà été explorée par un rover."
             );
         }
 
@@ -92,10 +78,27 @@ public class Zone {
             );
         }
 
-        this.echantillon = Objects.requireNonNull(echantillon);
+        this.echantillon = echantillon;
+        typesEnginsAyantExplore.add(TypeEngin.ROVER);
     }
     
-    public boolean estExploree() {
+    public synchronized void marquerExplore(TypeEngin typeEngin) {
+        Objects.requireNonNull(typeEngin, "Le type d'engin est obligatoire.");
+
+        if (!estExplorable(typeEngin)) {
+            throw new IllegalStateException(
+                "Cette zone a déjà été explorée par un engin de ce type."
+            );
+        }
+
+        typesEnginsAyantExplore.add(typeEngin);
+    }
+    
+    public synchronized boolean estCartographiee() {
+        return typesEnginsAyantExplore.contains(TypeEngin.DRONE);
+    }
+    
+    public synchronized  boolean estExploree() {
         return !typesEnginsAyantExplore.isEmpty();
     }
 }

@@ -10,7 +10,7 @@ public abstract class Engin {
 
     protected Engin(long id, String nom, Position position) {
         if (id < 0) {
-            throw new IllegalArgumentException("L'identifiant doit être positif et supérieur a 0.");
+            throw new IllegalArgumentException("L'identifiant doit être positif.");
         }
 
         if (nom == null || nom.isBlank()) {
@@ -40,14 +40,14 @@ public abstract class Engin {
     }
 
     
-    public void affecter() { // Methode pour Mission 
+    public void affecter() {
         if (etat != EtatEngin.DISPONIBLE) {
             throw new IllegalStateException(
                 "Seul un engin disponible peut être affecté à une mission."
             );
         }
 
-        etat = EtatEngin.EN_MISSION; // l'état change aprés etre affecté a une mission
+        etat = EtatEngin.EN_MISSION;
     }
 
  
@@ -66,7 +66,7 @@ public abstract class Engin {
     }
 
   // Répare un engin en panne
-    public void RemettreEnService() {
+    public void remettreEnService() {
         if (etat != EtatEngin.EN_PANNE) {
             throw new IllegalStateException(
                 "Seul un engin en panne peut être réparé."
