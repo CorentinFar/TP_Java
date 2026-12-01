@@ -14,7 +14,9 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import personne.*;
+import personne.Cadet;
+import personne.Operateur;
+import personne.Personne;
 
 public class GestionnaireMission implements AutoCloseable {
 
@@ -28,12 +30,16 @@ public class GestionnaireMission implements AutoCloseable {
 
     private final ExecutorService executor = Executors.newFixedThreadPool(MAX_MISSIONS_EN_COURS);
 
+    private final RapportRepository repository;
+
     private final long graine;
     private final long tempsParZoneMs;
     private final double probaExploration;
     private final double probaPanne;
 
-    public GestionnaireMission(long graine, long tempsParZoneMs, double probaExploration, double probaPanne) {
+    public GestionnaireMission(RapportRepository repository, long graine, long tempsParZoneMs,
+            double probaExploration, double probaPanne) {
+        this.repository = Objects.requireNonNull(repository, "Le dépôt de rapports est obligatoire.");
         this.graine = graine;
         this.tempsParZoneMs = tempsParZoneMs;
         this.probaExploration = probaExploration;
@@ -98,7 +104,11 @@ public class GestionnaireMission implements AutoCloseable {
         Callable<RapportMission> tache = () -> {
             RapportMission rapport = simulation.call();
 
-            cloturer(mission, rapport);
+            try {
+                repository.sauvegarder(rapport);
+            } finally {
+                cloturer(mission, rapport);
+            }
 
             return rapport;
         };

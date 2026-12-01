@@ -9,9 +9,18 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-import engins.*;
-import monde.*;
-import personne.*;
+import engins.Drone;
+import engins.Position;
+import engins.Rover;
+import monde.Carte;
+import monde.CorpsCeleste;
+import monde.TypeTerrain;
+import monde.Zone;
+import personne.Cadet;
+import personne.Competence;
+import personne.Directeur;
+import personne.Genre;
+import personne.Operateur;
 
 public class Main {
 
@@ -23,8 +32,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-        try (GestionnaireMission gestionnaire =
-                new GestionnaireMission(GRAINE, TEMPS_PAR_ZONE_MS, PROBA_EXPLORATION, PROBA_PANNE)) {
+        try (RapportRepository repository = new RapportRepository("astro");
+                GestionnaireMission gestionnaire =
+                    new GestionnaireMission(repository, GRAINE, TEMPS_PAR_ZONE_MS, PROBA_EXPLORATION, PROBA_PANNE)) {
 
             CorpsCeleste lune = creerCorps("Lune", false);
             CorpsCeleste mars = creerCorps("Mars", true);
@@ -136,6 +146,20 @@ public class Main {
             for (Mission m : gestionnaire.listerTerminees()) {
                 System.out.println(m.getBudget() + " - " + m.getNom() + " : " + m.getStatut()
                         + " (taux d'exploration " + Math.round(m.tauxExploration() * 100) + " %)");
+            }
+
+            System.out.println();
+            System.out.println("=== Tous les rapports en base ===");
+            for (RapportMission r : repository.trouverTous()) {
+                System.out.println("n°" + r.getId() + " - " + r.getNomMission() + " (" + r.getCorpsCeleste() + ") : "
+                        + (r.isReussie() ? "réussite" : "échec"));
+            }
+
+            System.out.println();
+            System.out.println("=== Rapports en base pour Mars ===");
+            for (RapportMission r : repository.trouverParCorpsCeleste("Mars")) {
+                System.out.println("n°" + r.getId() + " - " + r.getNomMission() + " : " + r.getNbZonesExplorees()
+                        + " zones explorées");
             }
 
             System.out.println();
