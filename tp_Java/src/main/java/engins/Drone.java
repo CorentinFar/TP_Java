@@ -1,15 +1,29 @@
-
 package engins;
 
 import java.util.Objects;
-import monde.TypeEngin;
-import monde.Zone;
-import monde.CorpsCeleste;
+
+import monde.*;
+import personne.*;
 
 public class Drone extends Engin implements Deplacement, CapaciteCartographie {
 
     public Drone(long id, String nom, Position position) {
         super(id, nom, position);
+    }
+
+    @Override
+    public TypeEngin getType() {
+        return TypeEngin.DRONE;
+    }
+
+    @Override
+    public Competence getCompetenceRequise() {
+        return Competence.Pilotage_de_drone;
+    }
+
+    @Override
+    public boolean peutOperer(CorpsCeleste corps) {
+        return peutVolerSur(corps);
     }
 
     @Override
